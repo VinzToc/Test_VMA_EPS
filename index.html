@@ -459,7 +459,7 @@ const elResultVma     = document.getElementById('result-vma-val');
 const elResultDetail  = document.getElementById('result-detail');
 
 //══════════════════════════════════════
-// IDENTIFICATION (base partagée Mes Apps EPS)
+// IDENTIFICATION (base partagée MesAppsEPS Prof)
 //══════════════════════════════════════
 const APP_ID='vma';                       // sans « _ » (format des colonnes APP_<id>_<champ>)
 let runner=null, observer=null;           // observer = {prof:true} ou élève
@@ -471,7 +471,7 @@ $('ver').textContent=APP_VERSION;
 
 async function refreshBase(){
   const n=(await EPS.all()).length;
-  setMsg($('base-info'), n?`👥 ${n} élèves dans la base`:'⚠️ Base vide : importe d\'abord la liste (Pronote .csv ou fichier Mes Apps EPS .xlsx).', n?'ok':'err');
+  setMsg($('base-info'), n?`👥 ${n} élèves dans la base`:'⚠️ Base vide : importe d\'abord la liste (Pronote .csv ou fichier MesAppsEPS Prof .xlsx).', n?'ok':'err');
 }
 
 function matchStudents(list,nom,prenom){
@@ -523,7 +523,7 @@ $('btn-start-test').addEventListener('click', async()=>{
   } finally { btn.disabled=false; }
 });
 
-// Import / export du fichier commun Mes Apps EPS
+// Import / export du fichier commun MesAppsEPS Prof
 $('btn-import').addEventListener('click',()=>$('file-import').click());
 $('file-import').addEventListener('change',async e=>{
   const f=e.target.files[0]; if(!f) return;
@@ -535,7 +535,7 @@ async function exportBackup(msgEl){
   try{
     if(!(await EPS.all()).length){ setMsg(msgEl,'Aucune donnée à exporter.','err'); return; }
     downloadText('sauvegarde_VMA_'+dateSuffix()+'.xlsx', await EPS.exportXLSX(), EPS.XLSX_MIME);
-    setMsg(msgEl,'✅ Sauvegarde téléchargée : à importer dans Mes Apps EPS.','ok');
+    setMsg(msgEl,'✅ Sauvegarde téléchargée : à importer dans MesAppsEPS Prof.','ok');
   }catch(err){ setMsg(msgEl,'❌ '+err.message,'err'); }
 }
 $('btn-export-base').addEventListener('click',()=>exportBackup($('tool-msg')));
@@ -679,7 +679,7 @@ async function endTest() {
   const st=$('save-status'); st.textContent='⏳ Enregistrement…'; st.className='';
   let hist=[];
   try{
-    // Feuille « vma » du fichier Mes Apps EPS : une ligne par test
+    // Feuille « vma » du fichier MesAppsEPS Prof : une ligne par test
     const ligne={'Date':stamp(new Date()),'Observateur':obsLabel(observer),'Repères':totalReperes,
                  'Distance (m)':distanceM,'VMA (km/h)':parseFloat(vmaKmh)};
     validData.forEach((v,i)=>{ ligne['Min '+(i+1)]=v; });
