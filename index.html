@@ -306,10 +306,8 @@
     <button id="btn-start-test">▶ COMMENCER</button>
 
     <div class="id-tools">
-      <button class="btn-tool" id="btn-import">📂 Importer la liste</button>
       <button class="btn-tool" id="btn-export-base">⬇ Exporter la sauvegarde</button>
     </div>
-    <input type="file" id="file-import" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
     <div id="tool-msg" class="id-msg"></div>
     <div class="id-hint" style="text-align:center;">v<span id="ver"></span> · données stockées uniquement sur cet appareil</div>
   </div>
@@ -471,7 +469,7 @@ $('ver').textContent=APP_VERSION;
 
 async function refreshBase(){
   const n=(await EPS.all()).length;
-  setMsg($('base-info'), n?`👥 ${n} élèves dans la base`:'⚠️ Base vide : importe d\'abord la liste (Pronote .csv ou fichier MesAppsEPS Prof .xlsx).', n?'ok':'err');
+  setMsg($('base-info'), n?`👥 ${n} élèves dans la base`:'⚠️ Base vide : bouton « 👥 Import des élèves depuis MesAppsEPS » du bandeau, en haut de l\'écran.', n?'ok':'err');
 }
 
 function matchStudents(list,nom,prenom){
@@ -524,13 +522,6 @@ $('btn-start-test').addEventListener('click', async()=>{
 });
 
 // Import / export du fichier commun MesAppsEPS Prof
-$('btn-import').addEventListener('click',()=>$('file-import').click());
-$('file-import').addEventListener('change',async e=>{
-  const f=e.target.files[0]; if(!f) return;
-  try{ const r=await EPS.importFile(f); setMsg($('tool-msg'),`✅ ${r.add} ajouté(s), ${r.upd} mis à jour.`,'ok'); refreshBase(); }
-  catch(err){ setMsg($('tool-msg'),'❌ '+err.message,'err'); }
-  e.target.value='';
-});
 async function exportBackup(msgEl){
   try{
     if(!(await EPS.all()).length){ setMsg(msgEl,'Aucune donnée à exporter.','err'); return; }
@@ -782,6 +773,7 @@ refreshBase();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 <script src="nouveautes.js" defer></script>
+<script src="portail-barre.js" data-pdc="prof" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script>
 </body>
 </html>

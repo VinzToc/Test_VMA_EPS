@@ -1,33 +1,40 @@
 [
- {
-  "v": "1.2.4",
-  "date": "2026-11-30",
-  "items": [
-   "Le portail s'appelle désormais « MesAppsEPS Prof » (textes de l'application mis à jour)."
-  ]
- },
- {
-  "v": "1.2.3",
-  "date": "2026-11-27",
-  "items": [
-   "Module de données élèves (eps-core) harmonisé en version 2.7 : import des classes, groupes et fichiers Excel plus fiables."
-  ]
- },
- {
-  "v": "1.2.2",
-  "date": "2026-11-27",
-  "items": [
-   "Confidentialité : les polices d'écriture sont désormais hébergées avec l'application (plus aucun appel à Google Fonts, aucune adresse IP transmise à un tiers)."
-  ]
- },
- {
-  "v": "1.2.1",
-  "date": "2026-11-26",
-  "titre": "Mise à jour du 26 novembre 2026",
-  "items": [
-   "Cette fenêtre « Nouveautés » s'affiche désormais à chaque mise à jour de l'application.",
-   "Bandeau de bas de page (confidentialité, contact) ajouté.",
-   "Icône d'installation détourée (fond transparent)."
-  ]
- }
+  {
+    "v": "1.2.7",
+    "date": "2026-12-06",
+    "items": [
+      "Nouveau bandeau en haut de l'écran : « Retour vers MesAppsEPS Prof » et « 👥 Import des élèves depuis MesAppsEPS »."
+    ]
+  },
+  {
+    "v": "1.2.4",
+    "date": "2026-11-30",
+    "items": [
+      "Le portail s'appelle désormais « MesAppsEPS Prof » (textes de l'application mis à jour)."
+    ]
+  },
+  {
+    "v": "1.2.3",
+    "date": "2026-11-27",
+    "items": [
+      "Module de données élèves (eps-core) harmonisé en version 2.7 : import des classes, groupes et fichiers Excel plus fiables."
+    ]
+  },
+  {
+    "v": "1.2.2",
+    "date": "2026-11-27",
+    "items": [
+      "Confidentialité : les polices d'écriture sont désormais hébergées avec l'application (plus aucun appel à Google Fonts, aucune adresse IP transmise à un tiers)."
+    ]
+  },
+  {
+    "v": "1.2.1",
+    "date": "2026-11-26",
+    "titre": "Mise à jour du 26 novembre 2026",
+    "items": [
+      "Cette fenêtre « Nouveautés » s'affiche désormais à chaque mise à jour de l'application.",
+      "Bandeau de bas de page (confidentialité, contact) ajouté.",
+      "Icône d'installation détourée (fond transparent)."
+    ]
+  }
 ]
